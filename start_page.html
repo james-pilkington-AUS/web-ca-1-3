@@ -57,8 +57,19 @@
       }
 
       /* 8. Remove bullet points from the nav list */
+      /* 9. Flex layout for the nav list items, centred */
       nav ul {
         list-style-type: none;
+        display: flex;
+        justify-content: center;
+        padding: 0;
+        margin: 0;
+        width: 100%;
+      }
+
+      nav ul li {
+        text-align: center;
+        flex: 1;
       }
 
       /* 4. Links in the article are magenta */
@@ -82,6 +93,33 @@
       article h2,
       article h3 {
         padding-top: 50px;
+      }
+
+      /* 10. Aside text is green; aside links red, blue on hover */
+      aside {
+        color: var(--c-green);
+      }
+
+      aside a {
+        color: var(--c-red);
+      }
+
+      aside a:hover {
+        color: var(--c-blue);
+      }
+
+      /* 13. Flex layout so 'Related' sits to the right of the article */
+      main {
+        display: flex;
+      }
+
+      main article {
+        flex: 3;
+      }
+
+      main aside {
+        flex: 1;
+        margin-left: 15px;
       }
     </style>
 
