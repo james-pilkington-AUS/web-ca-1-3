@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8">
+    <title>Australian Birds</title>
+
+    <style>
+      /* Light theme palette (default) */
+      :root {
+        --primary-color: rgb(38, 139, 210);
+        --secondary-color: rgb(42, 161, 152);
+        --bg-color: rgb(253, 246, 227);
+        --font-color: rgb(101, 123, 131);
+        --heading-color: rgb(203, 75, 22);
+      }
+
+      /* Dark theme palette */
+      [data-theme="dark"] {
+        --primary-color: rgb(181, 137, 0);
+        --secondary-color: rgb(211, 54, 130);
+        --bg-color: rgb(0, 43, 54);
+        --font-color: rgb(131, 148, 150);
+        --heading-color: rgb(133, 153, 0);
+      }
+
+      body {
+        background-color: var(--bg-color);
+        color: var(--font-color);
+        font-family: Arial, Helvetica, sans-serif;
+        max-width: 800px;
+        margin: 0 auto;
+        text-align: center;
+      }
+
+      h1 {
+        color: var(--heading-color);
+      }
+
+      main img {
+        max-width: 100%;
+        border: 5px solid var(--secondary-color);
+      }
+
+      main p {
+        color: var(--font-color);
+        font-style: italic;
+      }
+
+      button {
+        background-color: var(--primary-color);
+        color: var(--bg-color);
+        border: 2px solid var(--secondary-color);
+        padding: 8px 14px;
+        margin: 4px;
+        cursor: pointer;
+        font-size: 1rem;
+      }
+
+      button:hover {
+        background-color: var(--secondary-color);
+      }
+
+      footer {
+        margin-top: 20px;
+        color: var(--secondary-color);
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <h1>Australian Birds</h1>
+      <button id="theme-toggle">Toggle Theme</button>
+    </header>
+
+    <main>
+      <!-- A single img element: JavaScript changes its src attribute -->
+      <img id="bird-image" src="http://www.outgrabe.net/bird00.jpg" alt="Pardalote">
+      <p id="bird-caption">Pardalote by fir0002 (CC-by-NC)</p>
+
+      <!-- One button per bird; data-bird links each button to the birds array -->
+      <button class="bird-button" data-bird="0">Pardalote</button>
+      <button class="bird-button" data-bird="1">Purple Swamp Hen</button>
+      <button class="bird-button" data-bird="2">White-headed Stilt</button>
+      <button class="bird-button" data-bird="3">Inland Thornbill</button>
+      <button class="bird-button" data-bird="4">Rose Robin</button>
+    </main>
+
+    <footer>
+      <p>Bird photos used under Creative Commons licences.</p>
+    </footer>
+
+    <script>
+      // Image URLs, names, and captions for each bird, in button order
+      const birds = [
+        { name: "Pardalote", src: "http://www.outgrabe.net/bird00.jpg", caption: "Pardalote by fir0002 (CC-by-NC)" },
+        { name: "Purple Swamp Hen", src: "http://www.outgrabe.net/bird01.jpg", caption: "Purple swamp hen by Toby Hudson (CC-by-SA)" },
+        { name: "White-headed Stilt", src: "http://www.outgrabe.net/bird02.jpg", caption: "White-headed Stilt by JJ Harrison (CC-by-SA)" },
+        { name: "Inland Thornbill", src: "http://www.outgrabe.net/bird03.jpg", caption: "Inland Thornbill by Peter Jacobs (CC-by-SA)" },
+        { name: "Rose Robin", src: "http://www.outgrabe.net/bird04.jpg", caption: "Rose Robin by JJ Harrison (CC-by-SA)" }
+      ];
+
+      // Change the displayed image, alt text, and caption to the chosen bird
+      function showBird(index) {
+        const bird = birds[index];
+        const image = document.getElementById("bird-image");
+
+        image.src = bird.src;
+        image.alt = bird.name;
+        document.getElementById("bird-caption").textContent = bird.caption;
+      }
+
+      // Toggle the data-theme attribute between 'light' and 'dark'
+      function toggleTheme() {
+        const root = document.documentElement;
+        const newTheme = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+
+        root.setAttribute("data-theme", newTheme);
+      }
+
+      // Attach click listeners to every bird button and the theme toggle
+      document.querySelectorAll(".bird-button").forEach(function (button) {
+        button.addEventListener("click", function () {
+          showBird(Number(button.dataset.bird));
+        });
+      });
+
+      document.getElementById("theme-toggle").addEventListener("click", toggleTheme);
+    </script>
+  </body>
+</html>
