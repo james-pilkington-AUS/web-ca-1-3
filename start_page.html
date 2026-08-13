@@ -45,6 +45,44 @@
       footer {
         color: var(--base-font-color);
       }
+
+      /* 7. Centre the header, 150% text size, yellow heading */
+      header {
+        text-align: center;
+        font-size: 150%;
+      }
+
+      header h1 {
+        color: var(--c-yellow);
+      }
+
+      /* 8. Remove bullet points from the nav list */
+      nav ul {
+        list-style-type: none;
+      }
+
+      /* 4. Links in the article are magenta */
+      article a {
+        color: var(--c-magenta);
+      }
+
+      /* 5. Links highlight orange on hover */
+      article a:hover {
+        color: var(--c-orange);
+      }
+
+      /* 6. Border around each subsection (including its heading) */
+      article section {
+        border: 3px solid var(--c-cyan);
+        padding: 10px;
+        margin-bottom: 15px;
+      }
+
+      /* 12. Top padding of 50px on all headings within the article */
+      article h2,
+      article h3 {
+        padding-top: 50px;
+      }
     </style>
 
   </head>
@@ -79,19 +117,23 @@
       <article>
         <h2>Article heading</h2>
 
-        <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Donec a diam lectus. Set sit amet ipsum mauris. Maecenas congue ligula as quam viverra nec consectetur ant hendrerit. Donec et mollis dolor. Praesent et diam eget libero egestas mattis sit amet vitae augue. Nam tincidunt congue enim, ut porta lorem lacinia consectetur.</p>
+        <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Donec a diam lectus. Set sit amet ipsum mauris. Maecenas congue ligula as quam viverra nec consectetur ant hendrerit. Donec et mollis dolor. Read more on the <a href="#">MDN Web Docs</a>. Praesent et diam eget libero egestas mattis sit amet vitae augue. Nam tincidunt congue enim, ut porta lorem lacinia consectetur.</p>
 
-        <h3>Subsection</h3>
+        <section>
+          <h3>Subsection</h3>
 
-        <p>Donec ut librero sed accu vehicula ultricies a non tortor. Lorem ipsum dolor sit amet, consectetur adipisicing elit. Aenean ut gravida lorem. Ut turpis felis, pulvinar a semper sed, adipiscing id dolor.</p>
+          <p>Donec ut librero sed accu vehicula ultricies a non tortor. Lorem ipsum dolor sit amet, consectetur adipisicing elit. Aenean ut gravida lorem. Ut turpis felis, pulvinar a semper sed, adipiscing id dolor. See also <a href="#">this related guide</a>.</p>
 
-        <p>Pelientesque auctor nisi id magna consequat sagittis. Curabitur dapibus, enim sit amet elit pharetra tincidunt feugiat nist imperdiet. Ut convallis libero in urna ultrices accumsan. Donec sed odio eros.</p>
+          <p>Pelientesque auctor nisi id magna consequat sagittis. Curabitur dapibus, enim sit amet elit pharetra tincidunt feugiat nist imperdiet. Ut convallis libero in urna ultrices accumsan. Donec sed odio eros.</p>
+        </section>
 
-        <h3>Another subsection</h3>
+        <section>
+          <h3>Another subsection</h3>
 
-        <p>Donec viverra mi quis quam pulvinar at malesuada arcu rhoncus. Cum soclis natoque penatibus et manis dis parturient montes, nascetur ridiculus mus. In rutrum accumsan ultricies. Mauris vitae nisi at sem facilisis semper ac in est.</p>
+          <p>Donec viverra mi quis quam pulvinar at malesuada arcu rhoncus. Cum soclis natoque penatibus et manis dis parturient montes, nascetur ridiculus mus. In rutrum accumsan ultricies. Mauris vitae nisi at sem facilisis semper ac in est. Learn more at <a href="#">another useful link</a>.</p>
 
-        <p>Vivamus fermentum semper porta. Nunc diam velit, adipscing ut tristique vitae sagittis vel odio. Maecenas convallis ullamcorper ultricied. Curabitur ornare, ligula semper consectetur sagittis, nisi diam iaculis velit, is fringille sem nunc vet mi.</p>
+          <p>Vivamus fermentum semper porta. Nunc diam velit, adipscing ut tristique vitae sagittis vel odio. Maecenas convallis ullamcorper ultricied. Curabitur ornare, ligula semper consectetur sagittis, nisi diam iaculis velit, is fringille sem nunc vet mi.</p>
+        </section>
       </article>
 
       <!-- the aside content can also be nested within the main content -->
